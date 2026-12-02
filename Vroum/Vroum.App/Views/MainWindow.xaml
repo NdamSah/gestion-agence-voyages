@@ -1,0 +1,76 @@
+<Window x:Class="Vroum.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vroum - Gestion d'agence de voyages"
+        Height="760"
+        Width="1180"
+        MinHeight="600"
+        MinWidth="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrosseFond}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu latéral -->
+        <Border Grid.Column="0" Background="#0B3B39">
+            <StackPanel>
+                <StackPanel Margin="24,28,24,20">
+                    <TextBlock Text="Vroum" FontSize="26" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="Agence de voyages" FontSize="12" Foreground="#99FFFFFF" />
+                </StackPanel>
+
+                <Button x:Name="BoutonTableauDeBord"
+                        Content="Tableau de bord"
+                        Click="OuvrirTableauDeBord"
+                        Style="{StaticResource BoutonMenu}" />
+                <Button x:Name="BoutonPaiementsFactures"
+                        Content="Paiements et factures"
+                        Click="OuvrirPaiementsFactures"
+                        Style="{StaticResource BoutonMenu}" />
+                <Button x:Name="BoutonUtilisateurs"
+                        Content="Utilisateurs et rôles"
+                        Click="OuvrirGestionUtilisateurs"
+                        Style="{StaticResource BoutonMenu}" />
+                <Button x:Name="BoutonPaiementClient"
+                        Content="Payer ma réservation"
+                        Click="OuvrirPaiementClient"
+                        Style="{StaticResource BoutonMenu}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Contenu -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="{StaticResource BrosseBordure}"
+                    BorderThickness="0,0,0,1"
+                    Padding="24,14">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                        <TextBlock x:Name="TexteNomUtilisateur" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <TextBlock x:Name="TexteRole"
+                                   Margin="12,0,0,0"
+                                   Foreground="{StaticResource BrosseTexteSecondaire}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Button Content="Déconnexion"
+                            HorizontalAlignment="Right"
+                            Style="{StaticResource BoutonSecondaire}"
+                            Click="SeDeconnecter" />
+                </Grid>
+            </Border>
+
+            <ContentControl x:Name="ZoneNavigation" Grid.Row="1" Margin="24" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,23 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+*.nupkg
+*.snupkg
+
+## Outils
+.vscode/
+.idea/
+
+## Système
+.DS_Store
+Thumbs.db
